@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vsgiga shop | Скоро открытие</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* ПЕРЕЛИВАЮЩИЙСЯ ФОН НА ВЕСЬ ЭКРАН */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150vw;
+            height: 150vh;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.15) 0%, rgba(0, 194, 255, 0.1) 30%, rgba(162, 0, 255, 0.05) 60%, transparent 80%);
+            z-index: -1;
+            animation: rotateGlow 10s linear infinite;
+            filter: blur(60px);
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.2); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ЛОГОТИП С ПАУТИНКОЙ */
+        .logo {
+            font-size: clamp(3rem, 12vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase;
+            background: linear-gradient(
+                to right, 
+                #ffffff 20%, 
+                #00ff88 40%, 
+                #00c2ff 60%, 
+                #ffffff 80%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: url(#cobweb); 
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .time-block {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px 5px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .time-value {
+            display: block;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .time-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        .btn-tg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-weight: 800;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-tg:hover {
+            transform: scale(1.02);
+            background: #00ff88;
+        }
+
+        .rules-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: left;
+            backdrop-filter: blur(5px);
+        }
+
+        .rules-title {
+            color: #00ff88;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .rules-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 0.85rem;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .rules-list li::before {
+            content: "—";
+            margin-right: 10px;
+            color: #00ff88;
+        }
+
+        @media (max-width: 400px) {
+            .container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute;">
+        <filter id="cobweb">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.4 0" result="fadedNoise"/>
+            <feComposite in="SourceGraphic" in2="fadedNoise" operator="in"/>
+        </filter>
+    </svg>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <div class="promo-badge">OFFICIAL PRE-LAUNCH</div>
+        <h1 class="logo">vsgiga</h1>
+        
+        <div id="countdown">
+            <div class="time-block">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">Дни</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">Часы</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">Мин</span>
+            </div>
+            <div class="time-block" style="border-color: rgba(0, 255, 136, 0.3);">
+                <span class="time-value" id="seconds" style="color: #00ff88;">00</span>
+                <span class="time-label">Сек</span>
+            </div>
+        </div>
+
+        <a href="https://t.me/vsgiga" class="btn-tg">ЗАБРАТЬ ПРОМОКОД -40%</a>
+
+        <div class="rules-box">
+            <span class="rules-title">🎁 Акция к открытию 12.01:</span>
+            <ul class="rules-list">
+                <li>Все подписчики чата получают промокод 40% на любой товар.</li>
+                <li>Пригласи 15-20 друзей и получи аксессуар БЕСПЛАТНО.</li>
+                <li>Эксклюзивный стикерпак каждому активному участнику.</li>
+                <li>Важно: накрутки проверяются, боты не засчитываются!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const countDownDate = new Date("Jan 12, 2026 00:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = (days < 10 ? "0" + days : days);
+            document.getElementById("hours").innerHTML = (hours < 10 ? "0" + hours : hours);
+            document.getElementById("minutes").innerHTML = (minutes < 10 ? "0" + minutes : minutes);
+            document.getElementById("seconds").innerHTML = (seconds < 10 ? "0" + seconds : seconds);
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector(".container").innerHTML = "<h1 class='logo'>OPEN NOW</h1><a href='https://t.me/vsgiga' class='btn-tg'>ПЕРЕЙТИ В МАГАЗИН</a>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
